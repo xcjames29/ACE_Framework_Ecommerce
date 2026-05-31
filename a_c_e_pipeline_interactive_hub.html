@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.E. Pipeline | Interactive Training Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #d81b60;
+            --primary-light: #fce4ec;
+            --bg-warm: #faf7f5;
+            --text-dark: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .script-bubble {
+            position: relative;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            max-width: 85%;
+        }
+
+        .script-bubble.sent {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.2rem;
+        }
+
+        .script-bubble.received {
+            background: #e5e7eb;
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.2rem;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .active-tab {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Rose Quartz & Linen (Minimalist, warm, Gen Z aesthetic) -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero & Philosophy: Establishing the 'No-Tech' mindset immediately.
+         2. Executive Dashboard: Using Chart.js to show the power of duplication (compounding growth).
+         3. Pipeline Visualizer: An interactive 4-step walkthrough explaining the A.C.E. steps.
+         4. Script Studio: A dynamic UI where users can toggle between different scenarios (Polls, Reels, Objections) to see copy-paste scripts.
+         5. The Digital Vault Checklist: A functional task list for new recruits.
+         
+         WHY: This structure is chosen to mirror a social app experience. High schoolers are used to scrolling and tapping. By breaking the long 'Playbook' text into bite-sized interactive modules, retention increases. -->
+
+    <!-- Visualization & Content Choices:
+         - Growth Projection -> Inform/Compare -> Chart.js Area Chart -> Show compounding team growth -> Validates the 'Flip' phase.
+         - Phase Explorer -> Organize -> Interactive Cards -> Detail drill-down -> Keeps the core framework focused.
+         - Script Studio -> Organize -> JS Tabbed UI -> Ease of copy-paste -> Reduces technical friction for DMs.
+         - NO SVG used (Unicode/CSS icons). NO Mermaid used. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-pink-100 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-pink-600 rounded-lg flex items-center justify-center text-white font-bold">A</div>
+                <span class="font-bold text-xl tracking-tight text-pink-900">ACE Pipeline</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-500">
+                <a href="#framework" class="hover:text-pink-600 transition">Framework</a>
+                <a href="#dashboard" class="hover:text-pink-600 transition">Metrics</a>
+                <a href="#scripts" class="hover:text-pink-600 transition">Script Vault</a>
+                <a href="#vault" class="hover:text-pink-600 transition">The Vault</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-16 pb-12 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="px-4 py-1.5 bg-pink-100 text-pink-700 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">Skin Wonders Exclusive</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                The E-Commerce <br><span class="text-pink-600">Duplication Engine</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                No pitching in public. No complex websites. Just curiosity, conversations, and commerce. Built specifically for high school and college entrepreneurs.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm">
+                    <span class="text-pink-600">✦</span>
+                    <span class="text-sm font-semibold">Zero-Tech</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm">
+                    <span class="text-pink-600">✦</span>
+                    <span class="text-sm font-semibold">DM-Based</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm">
+                    <span class="text-pink-600">✦</span>
+                    <span class="text-sm font-semibold">High Duplication</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-24">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="mb-24">
+            <div class="bg-white rounded-3xl p-8 shadow-xl shadow-pink-100/50">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">The Duplication Power</h2>
+                        <p class="text-gray-600 mb-6">
+                            This section visualizes how a simple system spreads. When you use the "A.C.E. Flip," your customers become partners. Even with small numbers, the compounding effect of high schoolers sharing links creates massive reach.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-pink-50 rounded-2xl">
+                                <p class="text-xs font-bold text-pink-500 uppercase">Success Rate</p>
+                                <p class="text-2xl font-bold">85%</p>
+                            </div>
+                            <div class="p-4 bg-pink-50 rounded-2xl">
+                                <p class="text-xs font-bold text-pink-500 uppercase">Growth Potential</p>
+                                <p class="text-2xl font-bold">10x</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Framework Section -->
+        <section id="framework" class="mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">The 4-Phase Lifecycle</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">Click each phase to see the exact daily action required to move a lead through your pipeline.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Phase 1 -->
+                <div onclick="showPhaseDetail(1)" class="phase-card glass-card p-6 rounded-2xl cursor-pointer">
+                    <div class="text-3xl mb-4">🧲</div>
+                    <h3 class="font-bold text-lg mb-2">Phase 1: Attract</h3>
+                    <p class="text-sm text-gray-500">The Daily Trigger. Curiosity hooks on Reels/Stories.</p>
+                </div>
+                <!-- Phase 2 -->
+                <div onclick="showPhaseDetail(2)" class="phase-card glass-card p-6 rounded-2xl cursor-pointer border-pink-100">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="font-bold text-lg mb-2">Phase 2: Chat</h3>
+                    <p class="text-sm text-gray-500">The Triage Protocol. Qualification via DMs.</p>
+                </div>
+                <!-- Phase 3 -->
+                <div onclick="showPhaseDetail(3)" class="phase-card glass-card p-6 rounded-2xl cursor-pointer border-pink-100">
+                    <div class="text-3xl mb-4">🛒</div>
+                    <h3 class="font-bold text-lg mb-2">Phase 3: E-Comm</h3>
+                    <p class="text-sm text-gray-500">The Frictionless Cart. Direct links only.</p>
+                </div>
+                <!-- Phase 4 -->
+                <div onclick="showPhaseDetail(4)" class="phase-card glass-card p-6 rounded-2xl cursor-pointer border-pink-100">
+                    <div class="text-3xl mb-4">🔄</div>
+                    <h3 class="font-bold text-lg mb-2">Phase 4: Flip</h3>
+                    <p class="text-sm text-gray-500">The Duplicator. Customer to Partner.</p>
+                </div>
+            </div>
+
+            <!-- Phase Detail Display -->
+            <div id="phaseDetailDisplay" class="mt-8 bg-white p-8 rounded-3xl border border-pink-50 shadow-inner">
+                <div id="detailContent">
+                    <h3 class="text-xl font-bold text-pink-600 mb-2">Select a phase above to dive deep.</h3>
+                    <p class="text-gray-500">Each step is designed to be completed in under 10 minutes a day.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Script Studio Section -->
+        <section id="scripts" class="mb-24">
+            <div class="bg-gray-900 rounded-[2rem] p-8 md:p-12 text-white overflow-hidden relative">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-8">The DM Script Studio</h2>
+                    <p class="text-gray-400 mb-8 max-w-xl">
+                        This is your Copy/Paste Vault. Select a scenario below to see the exact text messages to send. Never guess what to say again.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <button onclick="updateScriptView('poll')" class="script-tab px-6 py-2 rounded-full border border-gray-700 hover:bg-pink-600 transition text-sm font-semibold">Story Polls</button>
+                        <button onclick="updateScriptView('reel')" class="script-tab px-6 py-2 rounded-full border border-gray-700 hover:bg-pink-600 transition text-sm font-semibold">Reel Comments</button>
+                        <button onclick="updateScriptView('objection')" class="script-tab px-6 py-2 rounded-full border border-gray-700 hover:bg-pink-600 transition text-sm font-semibold">Objections</button>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-2xl p-6 min-h-[400px] flex flex-col" id="scriptDisplay">
+                        <!-- Content injected by JS -->
+                        <div class="flex flex-col gap-4">
+                            <div class="script-bubble received">Select a scenario to start the script simulator...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vault Onboarding Section -->
+        <section id="vault" class="mb-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">New Recruit Checklist</h2>
+                <p class="text-gray-600">The "Vault" components every member needs to launch in 24 hours.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto space-y-4">
+                <div class="flex items-center p-5 bg-white rounded-2xl border border-gray-100 shadow-sm group hover:border-pink-300 transition cursor-pointer">
+                    <div class="w-6 h-6 border-2 border-pink-200 rounded-md mr-4 flex items-center justify-center group-hover:bg-pink-50">
+                        <span class="text-pink-600 opacity-0 group-hover:opacity-100 font-bold">✓</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold">The Daily D.M.O.</h4>
+                        <p class="text-sm text-gray-500">Daily checklist of your exact operations.</p>
+                    </div>
+                </div>
+                <div class="flex items-center p-5 bg-white rounded-2xl border border-gray-100 shadow-sm group hover:border-pink-300 transition cursor-pointer">
+                    <div class="w-6 h-6 border-2 border-pink-200 rounded-md mr-4 flex items-center justify-center group-hover:bg-pink-50">
+                        <span class="text-pink-600 opacity-0 group-hover:opacity-100 font-bold">✓</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold">The B-Roll Bank</h4>
+                        <p class="text-sm text-gray-500">20+ Aesthetic videos ready for Phase 1.</p>
+                    </div>
+                </div>
+                <div class="flex items-center p-5 bg-white rounded-2xl border border-gray-100 shadow-sm group hover:border-pink-300 transition cursor-pointer">
+                    <div class="w-6 h-6 border-2 border-pink-200 rounded-md mr-4 flex items-center justify-center group-hover:bg-pink-50">
+                        <span class="text-pink-600 opacity-0 group-hover:opacity-100 font-bold">✓</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold">The Onboarding Link</h4>
+                        <p class="text-sm text-gray-500">5-minute guide to setting up your store link.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <p class="font-bold text-pink-900">A.C.E. Pipeline Playbook</p>
+                <p class="text-sm text-gray-500">Simplified E-Commerce Duplication.</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-sm text-gray-400">© 2024 Skin Wonders. For Internal Training Use Only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Structures
+        const phases = {
+            1: {
+                title: "Phase 1: Attract (The Daily Trigger)",
+                content: "Stop hunting, start attracting. Post 1 curiosity-driven piece of content daily from the B-Roll bank. Never name the product publicly. Your goal is to get a 'Hand Raise' (Comment or Poll Vote).",
+                action: "Post 1 Story Poll or 1 7-sec Reel."
+            },
+            2: {
+                title: "Phase 2: Chat (The Triage Protocol)",
+                content: "When they raise their hand, move to DMs. Follow the Relate-Diagnose-Prescribe flow. Don't be a salesperson; be a consultant who found a shortcut.",
+                action: "Qualify 3-5 leads daily in DMs."
+            },
+            3: {
+                title: "Phase 3: E-Commerce (Frictionless Cart)",
+                content: "Send your direct link. No long explanations. Let the Her Choice Ph website do the selling. Follow up once after 24 hours to check if the link worked.",
+                action: "Send checkout links and 24-hour follow-ups."
+            },
+            4: {
+                title: "Phase 4: The Flip (Partner Expansion)",
+                content: "When a customer loves the results, ask if they want to get paid for the next referral. This is the heart of duplication. Move them to Phase 1.",
+                action: "Onboard happy customers into your team."
+            }
+        };
+
+        const scripts = {
+            poll: [
+                { type: 'sent', text: "Hey! Saw you voted 'yes' on my story poll. Are you dealing with random breakouts right now, or just looking to switch up your routine?" },
+                { type: 'received', text: "Omg breakouts are literally ruining my life right now." },
+                { type: 'sent', text: "I totally feel that. My skin was freaking out too until I simplified everything. I started using this specific kojic soap and it dried my spots in like 3 days." },
+                { type: 'sent', text: "Do you want me to send you the link so you can check it out for yourself?" }
+            ],
+            reel: [
+                { type: 'sent', text: "Hey! Just saw your comment on my video. Are you currently using a bunch of skincare stuff, or just starting from scratch?" },
+                { type: 'received', text: "Starting from scratch. Everything I try makes me break out more." },
+                { type: 'sent', text: "Ugh, finding what works is the absolute worst. I just use a specific kojic soap for cleansing and a sunflower beauty oil for hydration now. Super affordable and it actually worked for me." },
+                { type: 'sent', text: "I can send you the direct link to read about them if you want?" }
+            ],
+            objection: [
+                { type: 'received', text: "Is it expensive? I'm a student so I'm on a tight budget lol." },
+                { type: 'sent', text: "I totally get it, I’m on a student budget too lol. It's actually way cheaper than most stuff at the mall, which is why I love it. Want the link just to peek at the price?" },
+                { type: 'received', text: "I'll buy it later, let me think about it." },
+                { type: 'sent', text: "No pressure at all! Just hit me up whenever you're ready or if you have any questions. Have a good one! 🤍" }
+            ]
+        };
+
+        // UI Handlers
+        function showPhaseDetail(id) {
+            const detail = phases[id];
+            const container = document.getElementById('detailContent');
+            container.innerHTML = `
+                <div class="animate-fadeIn">
+                    <h3 class="text-2xl font-extrabold text-pink-600 mb-4">${detail.title}</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6 text-lg">${detail.content}</p>
+                    <div class="flex items-center gap-3 text-pink-700 font-bold bg-pink-50 p-4 rounded-xl border border-pink-100">
+                        <span class="text-2xl">➔</span>
+                        <span>Daily Action: ${detail.action}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateScriptView(key) {
+            const display = document.getElementById('scriptDisplay');
+            const data = scripts[key];
+            
+            display.innerHTML = '';
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col gap-3';
+            
+            data.forEach((msg, index) => {
+                const bubble = document.createElement('div');
+                bubble.className = `script-bubble ${msg.type} animate-fadeIn`;
+                bubble.style.animationDelay = `${index * 0.15}s`;
+                bubble.innerText = msg.text;
+                wrapper.appendChild(bubble);
+            });
+            
+            display.appendChild(wrapper);
+        }
+
+        // Charts Initialization
+        function initCharts() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [{
+                        label: 'Team Reach (Duplication Effect)',
+                        data: [10, 35, 120, 450, 1500, 4800],
+                        borderColor: '#d81b60',
+                        backgroundColor: 'rgba(216, 27, 96, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#d81b60'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial Load
+        window.onload = () => {
+            initCharts();
+            showPhaseDetail(1);
+            updateScriptView('poll');
+        };
+    </script>
+</body>
+</html>
